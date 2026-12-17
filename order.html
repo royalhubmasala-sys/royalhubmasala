@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Royal Hub Masala minimum order-250g</title>
+<title>Royal Hub Masala</title>
 <meta name="claude:search" content="Royal Hub Masala is a Bengali-language spice shop website. Visitors pick masala products and quantities, see a running total, enter name and address, and send the order through WhatsApp. Looks like a simple warm-coloured online order form.">
 <style>
 :root{--bg:#fff8ee;--card:#ffffff;--text:#2b1a10;--muted:#7a6552;--accent:#c2410c;--accent-text:#ffffff;--border:#ecd9c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -35,10 +35,10 @@ footer{text-align:center;color:var(--muted);padding:20px 16px 40px}
 <body>
 <header>
   <h1>Royal Hub Masala</h1>
-  <h2>minimum order-250g</h2>
+  <h1>minimum order 250g</h1>
   <p>খাঁটি ও তাজা মশলা, সরাসরি আপনার ঘরে</p>
 </header>
-<div class="banner">🎉 খাঁটি স্বাদ আমাদের সঙ্গে </div>
+<div class="banner">🎉 নতুন বছরের শুভেচ্ছা! ২০২৭ সালেও খাঁটি স্বাদ আমাদের সঙ্গে</div>
 
 <main>
   <h2>আমাদের মশলা</h2>
@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--muted);padding:20px 16px 40px}
 </main>
 
 <footer>
-  <p>যোগাযোগ: WhatsApp 9046627185</p>                              
+  <p>যোগাযোগ: WhatsApp 9046627185</p>
   <p>© <span id="yr"></span> Royal Hub Masala</p>
 </footer>
 
@@ -90,6 +90,7 @@ const PRODUCTS=[
 const WHATSAPP="919046627185";
 const qty=PRODUCTS.map(()=>0);
 const list=document.getElementById("list");
+
 function render(){
   list.innerHTML="";
   PRODUCTS.forEach((p,i)=>{
