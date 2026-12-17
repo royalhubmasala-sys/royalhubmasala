@@ -1,223 +1,125 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Royal Hub Masala - অর্ডার করুন</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8f9fa;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .order-container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 450px;
-        }
-        .whatsapp-scanner-container {
-    text-align: center;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border: 2px solid #25D366; /* হোয়াটসঅ্যাপ গ্রিন কালার */
-    border-radius: 10px;
-    max-width: 400px;
-    margin: 20px auto;
-}
-
-.qr-code-box {
-    margin: 15px auto;
-    padding: 10px;
-    background: #fff;
-    display: inline-block;
-    border: 1px solid #ddd;
-}
-
-.whatsapp-btn {
-    display: inline-block;
-    background-color: #25D366;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 5px;
-    margin-top: 10px;
-    transition: 0.3s;
-}
-
-.whatsapp-btn:hover {
-    background-color: #128C7E;
-}
-        h2 {
-            color: #d32f2f;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-        .form-group {
-            margin-bottom: 18px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: #333;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 15px;
-        }
-        textarea {
-            resize: vertical;
-            height: 80px;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: #d32f2f;
-            outline: none;
-            box-shadow: 0 0 5px rgba(211, 47, 47, 0.2);
-        }
-        .submit-btn {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            padding: 12px;
-            width: 100%;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.3s;
-            margin-top: 10px;
-        }
-        .submit-btn:hover {
-            background-color: #218838;
-        }
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 15px;
-            color: #007bff;
-            text-decoration: none;
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Royal Hub Masala</title>
+<meta name="claude:search" content="Royal Hub Masala is a Bengali-language spice shop website. Visitors pick masala products and quantities, see a running total, enter name and address, and send the order through WhatsApp. Looks like a simple warm-coloured online order form.">
+<style>
+:root{--bg:#fff8ee;--card:#ffffff;--text:#2b1a10;--muted:#7a6552;--accent:#c2410c;--accent-text:#ffffff;--border:#ecd9c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c130d;--card:#2a1d14;--text:#f6e9da;--muted:#b9a18a;--accent:#ea7a3a;--accent-text:#1c130d;--border:#4a3626}}
+:root[data-theme="dark"]{--bg:#1c130d;--card:#2a1d14;--text:#f6e9da;--muted:#b9a18a;--accent:#ea7a3a;--accent-text:#1c130d;--border:#4a3626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.5}
+header{background:var(--accent);color:var(--accent-text);text-align:center;padding:28px 16px}
+header h1{margin:0;font-size:1.8rem}
+header p{margin:6px 0 0}
+.banner{background:var(--card);border-bottom:1px solid var(--border);text-align:center;padding:10px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{margin:24px 0 10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.item b{display:block}
+.item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--accent);font-size:1.2rem;cursor:pointer}
+.qty span{min-width:20px;text-align:center}
+form{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+label{display:block;margin:10px 0 4px;font-weight:600}
+input,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.total{font-size:1.2rem;font-weight:700;margin:14px 0}
+.send{width:100%;padding:14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-text);font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.err{color:#d11a2a;margin-top:8px;min-height:1.2em}
+footer{text-align:center;color:var(--muted);padding:20px 16px 40px}
+</style>
 </head>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <body>
+<body>
+<header>
+  <h1>Royal Hub Masala</h1>
+  <p>খাঁটি ও তাজা মশলা, সরাসরি আপনার ঘরে</p>
+</header>
+<div class="banner">🎉 খাঁটি স্বাদ আমাদের সঙ্গে </div>
 
-<div class="order-container">
-    <h2>📦 ROYAL HUB MASALA অর্ডার ফর্ম</h2>
-    
-    <form id="whatsappOrderForm">
-        <!-- মসলা সিলেক্ট করার ড্রপডাউন -->
-        <div class="form-group">
-            <label for="productName">মসলার নাম বেছে নিন:</label>
-            <select id="productName" required>
-                <option value="" disabled selected>--- মসলা সিলেক্ট করুন ---</option>
-                <option value="হলুদ গুঁড়ো (Turmeric Powder)">হলুদ গুঁড়ো (Turmeric Powder)</option>
-                <option value="লঙ্কা গুঁড়ো (Chilli Powder)">লঙ্কা গুঁড়ো (Chilli Powder)</option>
-                <option value="জিরে গুঁড়ো (Cumin Powder)">জিরে গুঁড়ো (Cumin Powder)</option>
-                <option value="ধনে গুঁড়ো (Coriander Powder)">ধনে গুঁড়ো (Coriander Powder)</option>
-                <option value="গরম মসলা (Garam Masala)">গরম মসলা (Garam Masala)</option>
-            </select>
-        </div>
+<main>
+  <h2>আমাদের মশলা</h2>
+  <div id="list"></div>
 
-        <!-- সাইজ সিলেক্ট করার ড্রপডাউন -->
-        <div class="form-group">
-            <label for="packetSize">প্যাকেটের সাইজ:</label>
-            <select id="packetSize" required>
-                <option value="15g">১৫ গ্রাম</option>
-                <option value="50g">৫০ গ্রাম</option>
-                <option value="100g">১০০ গ্রাম</option>
-                <option value="250g">২৫০ গ্রাম</option>
-                <option value="500g">৫০০ গ্রাম</option>
-            </select>
-        </div>
+  <h2>অর্ডার করুন</h2>
+  <form id="f">
+    <label for="name">আপনার নাম</label>
+    <input id="name" required>
+    <label for="phone">ফোন নম্বর</label>
+    <input id="phone" type="tel" inputmode="numeric" required>
+    <label for="addr">ঠিকানা</label>
+    <textarea id="addr" rows="3" required></textarea>
+    <div class="total">মোট: ₹<span id="total">0</span></div>
+    <button class="send" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+    <div class="err" id="err"></div>
+  </form>
+</main>
 
-        <!-- কাস্টমারের নাম -->
-        <div class="form-group">
-            <label for="custName">আপনার নাম:</label>
-            <input type="text" id="custName" placeholder="আপনার পুরো নাম লিখুন" required>
-        </div>
-
-        <!-- কাস্টমারের মোবাইল নম্বর -->
-        <div class="form-group">
-            <label for="custPhone">মোবাইল নম্বর:</label>
-            <input type="tel" id="custPhone" placeholder="১০ সংখ্যার মোবাইল নম্বর" required>
-        </div>
-
-        <!-- কাস্টমারের সম্পূর্ণ ঠিকানা -->
-        <div class="form-group">
-            <label for="custAddress">সম্পূর্ণ ঠিকানা:</label>
-            <textarea id="custAddress" placeholder="গ্রাম/রাস্তা, পোস্ট অফিস, জেলা, পিন কোড" required></textarea>
-        </div>
-
-        <!-- সাবমিট বাটন -->
-        <button type="submit" class="submit-btn">🟢 WhatsApp-এ অর্ডার পাঠান</button>
-    </form>
-
-
-    <!-- WhatsApp Order Scanner Section -->
-<div class="whatsapp-scanner-container">
-    <h3>Royal Hub Masala - সরাসরি হোয়াটসঅ্যাপে অর্ডার করুন</h3>
-    <p>নিচের QR কোডটি স্ক্যান করুন অথবা বোতামে ক্লিক করে সরাসরি আমাদের অর্ডার ডেস্কে চলে যান।</p>
-    
-    <!-- QR Code Image Display -->
-    <div class="qr-code-box">
-        <img src="whatsapp qr2.png" alt="WhatsApp QR Code for Orders" width="200" height="200">
-    </div>
-    
-    <!-- Mobile Users Direct Button -->
-    <!-- নোট: ৯১ যুক্ত করে তোমাদের ১০ ডিজিটের নম্বরটি (যেমন ৯১XXXXXXXXXX) এখানে বসাবে -->
-    <a href="https://wa.me/919046627185" 
-       target="_blank" class="whatsapp-btn">
-       <i class="fa fa-whatsapp"></i> সরাসরি হোয়াটসঅ্যাপ চ্যাট করুন
-    </a>
-</div>
-    
-    <a href="index.html" class="back-link">← হোম পেজে ফিরে যান</a>
-</div>
+<footer>
+  <p>যোগাযোগ: WhatsApp 9046627185</p>
+  <p>© <span id="yr"></span> Royal Hub Masala</p>
+</footer>
 
 <script>
-document.getElementById('whatsappOrderForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+// দাম ও নাম এখানে বদলান (price = টাকায়)
+const PRODUCTS=[
+  {name:"হলুদ গুঁড়ো",unit:"25 গ্রাম",price:15},
+  {name:"লঙ্কা গুঁড়ো",unit:"25 গ্রাম",price:15},
+  {name:"ধনে গুঁড়ো",unit:"25 গ্রাম",price:15},
+  {name:"জিরা গুঁড়ো",unit:"25 গ্রাম",price:15},
+  {name:"হলুদ গুঁড়ো",unit:"50 গ্রাম",price:25},
+  {name:"লঙ্কা গুঁড়ো",unit:"50 গ্রাম",price:35},
+  {name:"ধনে গুঁড়ো",unit:"50 গ্রাম",price:30},
+  {name:"জিরা গুঁড়ো",unit:"50 গ্রাম",price:40},
+  {name:"হলুদ গুঁড়ো",unit:"100 গ্রাম",price:50},
+  {name:"লঙ্কা গুঁড়ো",unit:"100 গ্রাম",price:55},
+  {name:"ধনে গুঁড়ো",unit:"100 গ্রাম",price:52},
+  {name:"জিরা গুঁড়ো",unit:"100 গ্রাম",price:65},
+  {name:"হলুদ গুঁড়ো",unit:"250 গ্রাম",price:195},
+  {name:"লঙ্কা গুঁড়ো",unit:"250 গ্রাম",price:105},
+  {name:"ধনে গুঁড়ো",unit:"250 গ্রাম",price:100},
+  {name:"জিরা গুঁড়ো",unit:"250 গ্রাম",price:130},
+  {name:"হলুদ গুঁড়ো",unit:"500 গ্রাম",price:175},
+  {name:"লঙ্কা গুঁড়ো",unit:"500 গ্রাম",price:200},
+  {name:"ধনে গুঁড়ো",unit:"500 গ্রাম",price:180},
+  {name:"জিরা গুঁড়ো",unit:"500 গ্রাম",price:255},
+];
+const WHATSAPP="919046627185";
+const qty=PRODUCTS.map(()=>0);
+const list=document.getElementById("list");
 
-    // ফর্ম থেকে ডেটা নেওয়া হচ্ছে
-    let pName = document.getElementById('productName').value;
-    let pSize = document.getElementById('packetSize').value;
-    let quantity = document.getElementById('quantity').value;
-    let cName = document.getElementById('custName').value;
-    let cPhone = document.getElementById('custPhone').value;
-    let cAddress = document.getElementById('custAddress').value;
-
-    // WhatsApp নম্বর (দেশের কোডসহ, + ছাড়া)
-    let whatsappNumber = "919046627185";
-
-    // মেসেজের ফরম্যাট তৈরি করা হচ্ছে
-    let message = *Royal Hub Masala - নতুন অর্ডার*\n\n +
-        📦 *প্রোডাক্ট:* ${pName}\n +
-        ⚖️ *সাইজ:* ${pSize}\n +
-        🔢 *পরিমাণ:* ${quantity}\n +
-        👤 *নাম:* ${cName}\n +
-        📞 *ফোন:* ${cPhone}\n +
-        📍 *ঠিকানা:* ${cAddress};
-
-    let encodedMessage = encodeURIComponent(message);
-    let whatsappURL = 'https://wa.me/' + whatsappNumber + '?text=' + encodedMessage;
-    window.location.href = whatsappURL;
+function render(){
+  list.innerHTML="";
+  PRODUCTS.forEach((p,i)=>{
+    const d=document.createElement("div");
+    d.className="item";
+    d.innerHTML='<div><b>'+p.name+'</b><small>'+p.unit+' – ₹'+p.price+'</small></div>'+
+      '<div class="qty"><button type="button" data-i="'+i+'" data-d="-1">−</button><span>'+qty[i]+'</span><button type="button" data-i="'+i+'" data-d="1">+</button></div>';
+    list.appendChild(d);
+  });
+  document.getElementById("total").textContent=qty.reduce((s,q,i)=>s+q*PRODUCTS[i].price,0);
+}
+list.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  const i=+b.dataset.i;
+  qty[i]=Math.max(0,qty[i]+ +b.dataset.d);
+  render();
 });
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const err=document.getElementById("err");
+  const lines=PRODUCTS.map((p,i)=>qty[i]?"• "+p.name+" ("+p.unit+") × "+qty[i]+" = ₹"+qty[i]*p.price:"").filter(Boolean);
+  if(!lines.length){err.textContent="অন্তত একটি মশলা বেছে নিন।";return;}
+  err.textContent="";
+  const msg="নতুন অর্ডার – Royal Hub Masala\n\n"+lines.join("\n")+"\n\nমোট: ₹"+document.getElementById("total").textContent+
+    "\n\nনাম: "+document.getElementById("name").value+"\nফোন: "+document.getElementById("phone").value+"\nঠিকানা: "+document.getElementById("addr").value;
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+});
+document.getElementById("yr").textContent=new Date().getFullYear();
+render();
 </script>
-
 </body>
 </html>
